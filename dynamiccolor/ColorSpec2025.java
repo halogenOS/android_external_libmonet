@@ -728,8 +728,10 @@ class ColorSpec2025 extends ColorSpec2021 {
                         : tMaxC(
                             s.primaryPalette, 78, Hct.isCyan(s.primaryPalette.getHue()) ? 88 : 90);
                   } else { // VIBRANT
+                    // Dark on purpose: at the chroma peak of high-chroma hues the container sits near
+                    // tone 75, and primary, kept only 5 tones lighter, becomes unreadable on it.
                     return s.isDark
-                        ? tMinC(s.primaryPalette, 66, 93)
+                        ? 33.0
                         : tMaxC(
                             s.primaryPalette, 66, Hct.isCyan(s.primaryPalette.getHue()) ? 88 : 93);
                   }
